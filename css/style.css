@@ -286,7 +286,26 @@ footer p {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* TODO */
+    /* Základní stránka a text */
+    --bg-body: #0f141a;
+    --text-main: #e6ebf1;
+
+    /* header, footer, hlavicka tabulky */
+    --bg-chrome: #182330;
+    --text-on-chrome: #f0f4f8;
+    --bg-nav-hover: #293b50;
+
+    /* Karty a povrchy */
+    --bg-surface: #161d26;
+    --bg-surface-alt: #1e2733;
+    --border-subtle: #2e3b4b;
+    --border-table: #3d4d61;
+
+    /* Odkazy a skip-link */
+    --link-color: #6cb2ff;
+    --link-hover: #99cbff;
+    --bg-skip: #6cb2ff;
+    --text-skip: #0f141a;
   }
 }
 
