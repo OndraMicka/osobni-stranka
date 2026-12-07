@@ -310,7 +310,51 @@ footer p {
 }
 
 @media (prefers-contrast: more) {
-  /* TODO */
+  :root {
+    --bg-body: #ffffff;
+    --text-main: #000000;
+
+    --bg-chrome: #000000;
+    --text-on-chrome: #ffffff;
+    --bg-nav-hover: #262626;
+
+    --bg-surface: #ffffff;
+    --bg-surface-alt: #f2f2f2;
+    --border-subtle: #000000;
+    --border-table: #000000;
+
+    --link-color: #001a66;
+    --link-hover: #000000;
+    --bg-skip: #000000;
+    --text-skip: #ffffff;
+  }
+
+  body,
+  .site-header,
+  .card,
+  table,
+  footer {
+    background-image: none;
+  }
+
+  .card,
+  table,
+  th,
+  td {
+    border-width: 2px;
+  }
+
+  .site-header nav a,
+  .skip-link {
+    border: 2px solid var(--text-on-chrome);
+  }
+
+  a,
+  .site-header nav a,
+  .skip-link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
