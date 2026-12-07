@@ -1,4 +1,4 @@
-html {
+```css html {
   scroll-behavior: smooth;
 }
 
@@ -19,7 +19,8 @@ html {
   /* Karty a povrchy */
   --bg-surface: rgba(255, 255, 255, 0.78);
   --bg-surface-solid: #ffffff;
-  --bg-surface-alt: #e9edf2;
+  --bg-surface-alt: rgba(233, 237, 242, 0.78);
+  --bg-surface-alt-solid: #e9edf2;
   --border-subtle: #cbd2d9;
   --border-table: #9aa5b1;
 
@@ -211,7 +212,6 @@ table {
   width: 100%;
   border-collapse: collapse;
   line-height: 1.5;
-  background-color: var(--bg-surface-solid);
 }
 
 caption {
@@ -234,7 +234,7 @@ thead {
 }
 
 tbody tr:nth-child(odd) {
-  background-color: var(--bg-surface-solid);
+  background-color: var(--bg-surface);
 }
 
 tbody tr:nth-child(even) {
@@ -340,7 +340,8 @@ footer p {
     /* Karty a povrchy */
     --bg-surface: rgba(22, 29, 38, 0.78);
     --bg-surface-solid: #161d26;
-    --bg-surface-alt: #1e2733;
+    --bg-surface-alt: rgba(30, 39, 51, 0.78);
+    --bg-surface-alt-solid: #1e2733;
     --border-subtle: #2e3b4b;
     --border-table: #3d4d61;
 
@@ -364,6 +365,7 @@ footer p {
     --bg-surface: #ffffff;
     --bg-surface-solid: #ffffff;
     --bg-surface-alt: #f2f2f2;
+    --bg-surface-alt-solid: #f2f2f2;
     --border-subtle: #000000;
     --border-table: #000000;
 
@@ -410,6 +412,7 @@ footer p {
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --bg-surface: var(--bg-surface-solid);
+    --bg-surface-alt: var(--bg-surface-alt-solid);
   }
 
   .card {
@@ -418,5 +421,39 @@ footer p {
 }
 
 @media (forced-colors: active) {
-  /* TODO */
+  .site-header {
+    border-bottom: 1px solid CanvasText;
+  }
+
+  footer {
+    border-top: 1px solid CanvasText;
+  }
+
+  .card {
+    border: 1px solid CanvasText;
+    backdrop-filter: none;
+  }
+
+  table,
+  th,
+  td {
+    border-color: CanvasText;
+  }
+
+  .site-header nav a,
+  .skip-link {
+    border: 1px solid ButtonBorder;
+  }
+
+  .site-header nav a:hover,
+  .site-header nav a:focus-visible {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
 }
