@@ -1,9 +1,9 @@
-name: Nasazení na GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
-  workflow_dispatch: # umožní spustit nasazení ručně v záložce Actions
+    branches: ["main"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -11,27 +11,27 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: "pages"
   cancel-in-progress: false
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
     steps:
-      - name: Stažení kódu
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Nastavení Pages
+      - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Nahrání webu
-        uses: actions/upload-pages-artifact@v4
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: '.'
 
-      - name: Nasazení
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
