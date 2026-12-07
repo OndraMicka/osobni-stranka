@@ -1,20 +1,24 @@
 html {
   scroll-behavior: smooth;
 }
+
 :root {
   color-scheme: light dark;
 
   /* Základní stránka a text */
   --bg-body: #f4f4f6;
+  --bg-circle: rgba(36, 52, 71, 0.08);
   --text-main: #1f242d;
 
-  /* header, footer, hlavicka tabulky */
+  /* Header, footer, hlavička tabulky */
   --bg-chrome: #243447;
+  --bg-chrome-circle: rgba(12, 18, 26, 0.22);
   --text-on-chrome: #ffffff;
   --bg-nav-hover: #3b526e;
 
   /* Karty a povrchy */
-  --bg-surface: #ffffff;
+  --bg-surface: rgba(255, 255, 255, 0.78);
+  --bg-surface-solid: #ffffff;
   --bg-surface-alt: #e9edf2;
   --border-subtle: #cbd2d9;
   --border-table: #9aa5b1;
@@ -38,6 +42,26 @@ body {
   display: flex;
   flex-direction: column;
   background-color: var(--bg-body);
+  background-image:
+    radial-gradient(
+      circle at 15% 18%,
+      var(--bg-circle) 0,
+      var(--bg-circle) 16rem,
+      transparent calc(16rem + 1px)
+    ),
+    radial-gradient(
+      circle at 85% 45%,
+      var(--bg-circle) 0,
+      var(--bg-circle) 21rem,
+      transparent calc(21rem + 1px)
+    ),
+    radial-gradient(
+      circle at 22% 82%,
+      var(--bg-circle) 0,
+      var(--bg-circle) 18rem,
+      transparent calc(18rem + 1px)
+    );
+  background-attachment: fixed;
   color: var(--text-main);
   font-family: Arial, sans-serif;
   font-size: 1rem;
@@ -76,6 +100,19 @@ img {
 .site-header {
   padding: 1.5rem;
   background-color: var(--bg-chrome);
+  background-image:
+    radial-gradient(
+      circle at 12% 20%,
+      var(--bg-chrome-circle) 0,
+      var(--bg-chrome-circle) 11rem,
+      transparent calc(11rem + 1px)
+    ),
+    radial-gradient(
+      circle at 88% 80%,
+      var(--bg-chrome-circle) 0,
+      var(--bg-chrome-circle) 14rem,
+      transparent calc(14rem + 1px)
+    );
   color: var(--text-on-chrome);
   text-align: center;
 }
@@ -174,7 +211,7 @@ table {
   width: 100%;
   border-collapse: collapse;
   line-height: 1.5;
-  background-color: var(--bg-surface);
+  background-color: var(--bg-surface-solid);
 }
 
 caption {
@@ -197,7 +234,7 @@ thead {
 }
 
 tbody tr:nth-child(odd) {
-  background-color: var(--bg-surface);
+  background-color: var(--bg-surface-solid);
 }
 
 tbody tr:nth-child(even) {
@@ -291,15 +328,18 @@ footer p {
   :root {
     /* Základní stránka a text */
     --bg-body: #0f141a;
+    --bg-circle: rgba(4, 7, 11, 0.6);
     --text-main: #e6ebf1;
 
-    /* header, footer, hlavicka tabulky */
+    /* Header, footer, hlavička tabulky */
     --bg-chrome: #182330;
+    --bg-chrome-circle: rgba(5, 8, 13, 0.35);
     --text-on-chrome: #f0f4f8;
     --bg-nav-hover: #293b50;
 
     /* Karty a povrchy */
-    --bg-surface: #161d26;
+    --bg-surface: rgba(22, 29, 38, 0.78);
+    --bg-surface-solid: #161d26;
     --bg-surface-alt: #1e2733;
     --border-subtle: #2e3b4b;
     --border-table: #3d4d61;
@@ -322,6 +362,7 @@ footer p {
     --bg-nav-hover: #262626;
 
     --bg-surface: #ffffff;
+    --bg-surface-solid: #ffffff;
     --bg-surface-alt: #f2f2f2;
     --border-subtle: #000000;
     --border-table: #000000;
@@ -367,7 +408,13 @@ footer p {
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  /* TODO */
+  :root {
+    --bg-surface: var(--bg-surface-solid);
+  }
+
+  .card {
+    background-color: var(--bg-surface-solid);
+  }
 }
 
 @media (forced-colors: active) {
