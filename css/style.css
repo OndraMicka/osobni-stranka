@@ -457,3 +457,33 @@ footer p {
     outline-offset: 2px;
   }
 }
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --bg-body: #000000;
+    --text-main: #ffffff;
+
+    --bg-chrome: #000000;
+    --text-on-chrome: #ffffff;
+    --bg-nav-hover: #262626;
+
+    --bg-surface: #000000;
+    --bg-surface-solid: #000000;
+    --bg-surface-alt: #1a1a1a;
+    --bg-surface-alt-solid: #1a1a1a;
+    --border-subtle: #ffffff;
+    --border-table: #ffffff;
+
+    --link-color: #80caff;
+    --link-hover: #ffffff;
+    --bg-skip: #ffffff;
+    --text-skip: #000000;
+  }
+
+  .site-header {
+    border-bottom: 2px solid #ffffff;
+  }
+
+  footer {
+    border-top: 2px solid #ffffff;
+  }
+}
