@@ -1,3 +1,6 @@
+html {
+  scroll-behavior: smooth;
+}
 :root {
   color-scheme: light dark;
 
@@ -358,7 +361,9 @@ footer p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* TODO */
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
